@@ -131,7 +131,7 @@ function placePhoto(image,sourcePart){
   image.style.top=(-part.y/part.h*100)+'%';
   image.src='media/'+part.src;
 }
-var k=0,cmp=$('cmp'),imA=$('imA'),imB=$('imB'),drag=false,compareRect=null,lastAriaX=-1;
+var k=0,cmp=$('cmp'),imA=$('imA'),imB=$('imB'),cmpNext=$('cmpNext'),cmpNextImg=$('cmpNextImg'),galleryPosition=$('galleryPosition'),galleryProgress=$('galleryProgress'),drag=false,compareRect=null,lastAriaX=-1;
 var cmpVisible=false,sweepRAF=0,nextTimer=0,changeToken=0,dragPointer=null,photoReady=false,cmpTouch=null;
 var compareEpoch=0,sweepElapsed=0,sweepFrameTime=null,sweepFrom=3,sweepLeadIn=0;
 var sweepFinished=false,manualCompare=false,waitPending=false,waitRemaining=0,waitStarted=0;
@@ -202,8 +202,9 @@ function sweep(){
 }
 function updateMotionLabel(){
   motion.setAttribute('aria-pressed',motionPaused?'true':'false');
-  motion.setAttribute('aria-label',RM?'תמונה '+(k+1)+' מתוך '+B.length+' — הנפשות כבויות בהגדרות המכשיר':
-    (motionPaused?'הפעלת התנועה האוטומטית':'עצירת התנועה האוטומטית'));
+  var action=RM?'הנפשות כבויות בהגדרות המכשיר':
+    (motionPaused?'הפעלת התנועה האוטומטית':'עצירת התנועה האוטומטית');
+  motion.setAttribute('aria-label',action+' — שינוי '+(k+1)+' מתוך '+B.length);
   motion.querySelector('.motion-mark').textContent=motionPaused?'▷':'Ⅱ';
 }
 function showPhoto(){
@@ -221,10 +222,14 @@ function showPhoto(){
   var token=++changeToken,photo=B[k];
   placePhoto(imA,photoPart(photo,true));
   placePhoto(imB,photoPart(photo,false));
+  placePhoto(cmpNextImg,photoPart(B[(k+1)%B.length],true));
   imA.alt=photo.afterAlt||'אחרי תהליך הליווי — שינוי '+(k+1);
   imB.alt=photo.beforeAlt||'לפני תהליך הליווי — שינוי '+(k+1);
   $('ci').textContent=('0'+(k+1)).slice(-2);
   $('ct').textContent=B.length;
+  galleryPosition.textContent='שינוי '+(k+1)+' מתוך '+B.length;
+  galleryProgress.style.width=((k+1)/B.length*100)+'%';
+  cmp.setAttribute('aria-label','השוואה לפני ואחרי, שינוי '+(k+1)+' מתוך '+B.length+' — חיצים או החלקה כדי לעבור בין השינויים');
   updateMotionLabel();setX(sweepFrom);
   Promise.all([imA.decode?imA.decode().catch(function(){}):Promise.resolve(),
     imB.decode?imB.decode().catch(function(){}):Promise.resolve()]).then(function(){
@@ -242,6 +247,19 @@ function go(d){k=(k+d+B.length)%B.length;showPhoto()}
 showPhoto();
 $('nx').addEventListener('click',function(){go(1)});
 $('pv').addEventListener('click',function(){go(-1)});
+var gallerySwipe=null;
+cmpNext.addEventListener('pointerdown',function(e){
+  if(e.pointerType!=='touch')return;
+  gallerySwipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+cmpNext.addEventListener('pointerup',function(e){
+  var start=gallerySwipe;gallerySwipe=null;
+  if(!start||start.id!==e.pointerId)return;
+  var dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.3)return;
+  go(dx<0?1:-1);
+});
+cmpNext.addEventListener('pointercancel',function(){gallerySwipe=null});
 function takeManualControl(){
   stopCompare();manualCompare=true;waitPending=false;waitRemaining=0;
 }
