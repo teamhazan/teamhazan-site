@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0a0907">
 <meta property="og:title" content="Team Hazan | תוכנית אימונים חינמית למתחילים">
 <meta property="og:image" content="https://teamhazan.com/noam.webp">
-<link rel="icon" href="/media/team-hazan-avatar-dark-512.png">
+<link rel="icon" href="../media/team-hazan-avatar-dark-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@ legend{font:500 15px/1 var(--text);color:var(--mute);margin-bottom:10px;padding:
 </head>
 <body>
 <main class="wrap">
- <div class="top"><img src="/media/team-hazan-logo-1024.png" alt="Team Hazan" width="54" height="54"><span>TEAM HAZAN</span></div>
+ <div class="top"><img src="../media/team-hazan-logo-1024.png" alt="Team Hazan" width="54" height="54"><span>TEAM HAZAN</span></div>
  <p class="test" id="tb">מצב טסט: לא נספר כליד בפיקסל</p>
 
  <div class="hero">
@@ -116,7 +116,7 @@ legend{font:500 15px/1 var(--text);color:var(--mute);margin-bottom:10px;padding:
 
  <div class="ok" id="ok" tabindex="-1">
   <h2 class="gold">יאללה, התחלנו 💪</h2>
-  <p>עוד רגע מגיעה אליך הודעת וואטסאפ עם קישור לאפליקציה.</p>
+  <p>הפרטים נקלטו. למצטרפים חדשים נשלחת הזמנה בוואטסאפ. אם כבר יש לך חשבון, אפשר להיכנס לאפליקציה כרגיל.</p>
   <ol>
    <li>מורידים את האפליקציה מהקישור ומתחברים עם מספר הנייד</li>
    <li>ממלאים את השאלון ההתחלתי</li>
@@ -142,7 +142,10 @@ f.addEventListener('submit',function(e){
  s.disabled=true;s.textContent='שולח...';$('f-e').textContent='';
  var b=new URLSearchParams({first:f.first.value.trim(),last:f.last.value.trim(),phone:d,gender:f.gender.value,website:'',test:T?'1':'0',utm:[q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join(' | ')});
  fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:b}).then(function(r){
-  if(!r.ok)throw 0;
+  if(!r.ok)throw new Error('Registration was not accepted');
+  return r.json();
+ }).then(function(receipt){
+  if(!receipt || receipt.ok!==true)throw new Error('Missing registration receipt');
   if(!T&&window.fbq)fbq('track','Lead',{content_name:'מסלול חינמי FBW'});
   f.style.display='none';$('ok').style.display='block';$('ok').focus();
  }).catch(function(){
