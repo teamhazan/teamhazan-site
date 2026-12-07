@@ -258,7 +258,8 @@ body{line-height:1.65}
 .cmp .bf img{left:var(--bx);top:var(--by)}
 .cmp .lbl{font-family:var(--text);font-size:17px;padding:9px 15px}
 .cmp-nav{gap:16px;margin-top:16px}
-.compare-hint{margin:14px 0 0;text-align:center;font:600 16px/1.4 var(--text);color:var(--mute)}
+.compare-hint{container-type:inline-size;margin:14px 0 0;text-align:center;font:600 16px/1.5 var(--text);color:var(--mute)}
+.compare-hint span{font-size:clamp(.8125rem,3.62cqi,1rem);letter-spacing:-.005em;text-wrap:balance}
 .rnd{width:46px;height:46px}
 .count{display:flex;align-items:center;gap:10px;justify-content:center;border:0;padding:5px 10px;min-height:46px;background:none;color:var(--bone);cursor:pointer;font:700 32px/1 var(--disp)}
 .cmp-nav,.cmp-nav button{touch-action:manipulation}
@@ -341,6 +342,7 @@ form .btn{margin-top:10px}
  .shade{height:49%;background:linear-gradient(to top,#000 15%,rgba(0,0,0,.8) 50%,transparent)}
  .hero .sub{max-width:30ch}
  .proof{gap:30px}
+ .compare-hint{margin-inline:-14px}
  .h2{font-size:clamp(60px,17vw,96px);line-height:.88}
  .how{grid-template-columns:1fr 142px;gap:24px 16px}
  .how>div:first-child{display:contents}
