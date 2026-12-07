@@ -93,7 +93,7 @@ html:not(.js) .story{height:auto}html:not(.js) .story-pin{position:relative;heig
 .proof{display:grid;gap:var(--s4)}
 .cmp-wrap{position:relative;max-width:460px;width:100%;margin-inline:auto}
 .cmp-next{padding:0;border:0;cursor:pointer;position:absolute;z-index:1;inset-block:0;inset-inline-end:clamp(-52px,-14%,-44px);width:100%;height:100%;overflow:hidden;border-radius:28px 28px 120px 28px;background:var(--ink3);opacity:.78;filter:brightness(.78) saturate(.82);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-.cmp-next img{position:absolute;pointer-events:none;user-select:none;-webkit-user-select:none}
+.cmp-next img{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-select:none}
 .cmp-next .peek-cue{position:absolute;top:50%;inset-inline-end:1%;width:clamp(21px,7%,32px);aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center;border:2px solid rgba(246,226,164,.75);border-radius:50%;background:var(--g-gold);color:#1a1306;box-shadow:0 6px 24px rgba(0,0,0,.55)}
 .cmp-next .peek-cue svg{width:25px;height:25px}
 .cmp-slot{position:relative;z-index:2;max-width:89%}
