@@ -18,8 +18,8 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2257788275168144');fbq('track','PageView');
 </script>
-<link rel="stylesheet" href="style.css?v=20261208-gallery-peek">
-<script src="app.js?v=20261207-gallery" defer></script>
+<link rel="stylesheet" href="style.css?v=20261208-gallery-trio">
+<script src="app.js?v=20261208-gallery-trio" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן</a>
@@ -83,13 +83,18 @@ fbq('init','2257788275168144');fbq('track','PageView');
   </div>
   <div class="cmp-wrap rv">
    <div class="cmp-slot">
-    <button class="cmp-next" id="cmpNext" type="button" aria-label="הצגת השינוי הבא"><img id="cmpNextImg" src="media/result-10.webp" alt="" width="1080" height="1350" loading="lazy"><span class="peek-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></button>
-   <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="השוואה לפני ואחרי, חיצים כדי להזיז" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-    <div class="cmp-layer af"><img id="imA" src="media/result-05.webp" alt="אחרי תהליך הליווי — שינוי 1" width="1080" height="1350" loading="lazy"></div>
-    <div class="cmp-layer bf"><img id="imB" src="media/result-05.webp" alt="לפני תהליך הליווי — שינוי 1" width="1080" height="1350" loading="lazy"></div>
-    <span class="lbl l-b">לפני</span><span class="lbl l-a">אחרי</span>
-    <div class="hd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
-   </div>
+    <button class="cmp-peek cmp-peek-previous" id="cmpPrev" type="button" aria-label="הצגת השינוי הקודם">
+     <span class="cmp-peek-photo"><img id="cmpPrevImg" src="media/result-02.webp" alt="" width="1080" height="1350" loading="lazy"></span>
+    </button>
+    <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="השוואה לפני ואחרי, חיצים כדי להזיז" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+     <div class="cmp-layer af"><img id="imA" src="media/result-05.webp" alt="אחרי תהליך הליווי — שינוי 1" width="1080" height="1350" loading="lazy"></div>
+     <div class="cmp-layer bf"><img id="imB" src="media/result-05.webp" alt="לפני תהליך הליווי — שינוי 1" width="1080" height="1350" loading="lazy"></div>
+     <span class="lbl l-b">לפני</span><span class="lbl l-a">אחרי</span>
+     <div class="hd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    </div>
+    <button class="cmp-peek cmp-peek-next" id="cmpNext" type="button" aria-label="הצגת השינוי הבא">
+     <span class="cmp-peek-photo"><img id="cmpNextImg" src="media/result-10.webp" alt="" width="1080" height="1350" loading="lazy"></span>
+    </button>
    </div>
    <p class="compare-hint">גררו את הקו להשוואה. החליקו על התמונה או לחצו על החיצים למעבר.</p>
    <div class="cmp-nav">

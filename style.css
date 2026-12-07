@@ -92,12 +92,55 @@ html:not(.js) .story{height:auto}html:not(.js) .story-pin{position:relative;heig
 .aside{color:var(--mute);margin-top:12px;font-size:17px}
 .proof{display:grid;gap:var(--s4)}
 .cmp-wrap{position:relative;max-width:460px;width:100%;margin-inline:auto}
-.cmp-next{padding:0;border:0;cursor:pointer;position:absolute;z-index:1;inset-block:0;inset-inline-end:clamp(-52px,-14%,-44px);width:100%;height:100%;overflow:hidden;border-radius:28px 28px 120px 28px;background:var(--ink3);opacity:.78;filter:brightness(.78) saturate(.82);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-.cmp-next img{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-select:none}
-.cmp-next .peek-cue{position:absolute;top:50%;inset-inline-end:1%;width:clamp(21px,7%,32px);aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center;border:2px solid rgba(246,226,164,.75);border-radius:50%;background:var(--g-gold);color:#1a1306;box-shadow:0 6px 24px rgba(0,0,0,.55)}
-.cmp-next .peek-cue svg{width:25px;height:25px}
-.cmp-slot{position:relative;z-index:2;max-width:89%}
-.cmp{position:relative;z-index:2;aspect-ratio:480/909;max-height:74svh;margin-inline:auto;border-radius:28px 28px 120px 28px;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:var(--ink3);--x:50%}
+.cmp-slot{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 74% minmax(0,1fr);
+  gap:clamp(6px,2vw,10px);
+  align-items:center;
+  direction:rtl;
+  width:min(100%,44svh,432px);
+  margin-inline:auto;
+}
+.cmp-peek{
+  position:relative;
+  width:100%;
+  min-width:0;
+  height:89%;
+  overflow:hidden;
+  padding:0;
+  border:0;
+  background:var(--ink3);
+  cursor:pointer;
+  touch-action:pan-y pinch-zoom;
+}
+.cmp-peek-previous{border-radius:14px 2px 2px 14px}
+.cmp-peek-next{border-radius:2px 14px 14px 2px}
+.cmp-peek-photo{
+  position:absolute;
+  top:50%;
+  left:50%;
+  height:100%;
+  aspect-ratio:480/909;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  filter:brightness(.78) saturate(.9);
+}
+.cmp-peek img{position:absolute;max-width:none;user-select:none;-webkit-user-select:none}
+.cmp-peek:focus-visible{outline-offset:2px}
+.cmp{
+  position:relative;
+  width:100%;
+  min-width:0;
+  aspect-ratio:480/909;
+  border-radius:18px;
+  overflow:hidden;
+  touch-action:pan-y pinch-zoom;
+  cursor:ew-resize;
+  user-select:none;
+  -webkit-user-select:none;
+  background:var(--ink3);
+  --x:50%;
+}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .bf{clip-path:inset(0 0 0 var(--x))}
 .cmp .hd{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none;z-index:3}
@@ -204,7 +247,6 @@ form .btn{width:100%;min-height:64px;font-size:21px}
  .big{font-size:min(52vw,40svh);top:9%}
  .hero-copy{padding-inline:40px}
  .sec,.gate,.join{padding-inline:40px}
- .cmp{max-height:70svh}
 }
 @media(min-width:900px){
  .hero-top{padding:28px 48px 0}
@@ -257,10 +299,6 @@ body{line-height:1.65}
 .nums strong{font-weight:700}
 .nums span{font:600 13px/1.35 var(--text);color:var(--mute)}
 .nums .award span{font-size:12px}
-/* The frame itself never changes height or width when a photo advances.
-   Mobile framing is slightly narrower, like Guy's 480:909 viewer. */
-.cmp-slot{display:grid;place-items:center;width:min(100%,35svh,320px);aspect-ratio:480/909;margin-inline:auto}
-.cmp{aspect-ratio:480/909;max-height:none;width:100%;height:100%}
 .cmp-layer{position:absolute;inset:0;overflow:hidden}
 .cmp .cmp-layer img{inset:auto;width:var(--img-w);height:var(--img-h);max-width:none;object-fit:fill}
 .cmp .af img{left:var(--ax);top:var(--ay)}
@@ -371,8 +409,7 @@ form .btn{margin-top:10px}
  .hero h1{font-size:clamp(90px,8.5vw,140px)}
  .hero .sub{max-width:35ch}
  .hero-copy .tag{font-size:17px}
- .cmp-slot{width:min(100%,39.08svh,360px);max-height:74svh}
- .cmp{max-height:none;width:100%}
+ .cmp-slot{width:min(100%,47svh,440px)}
  .nums{max-width:380px}
  .how{grid-template-columns:1fr 320px;gap:80px}
  .how .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;margin-top:32px}
