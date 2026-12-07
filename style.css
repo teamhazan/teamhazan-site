@@ -92,55 +92,7 @@ html:not(.js) .story{height:auto}html:not(.js) .story-pin{position:relative;heig
 .aside{color:var(--mute);margin-top:12px;font-size:17px}
 .proof{display:grid;gap:var(--s4)}
 .cmp-wrap{position:relative;max-width:460px;width:100%;margin-inline:auto}
-.cmp-slot{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 74% minmax(0,1fr);
-  gap:clamp(6px,2vw,10px);
-  align-items:center;
-  direction:rtl;
-  width:min(100%,44svh,432px);
-  margin-inline:auto;
-}
-.cmp-peek{
-  position:relative;
-  width:100%;
-  min-width:0;
-  height:89%;
-  overflow:hidden;
-  padding:0;
-  border:0;
-  background:var(--ink3);
-  cursor:pointer;
-  touch-action:pan-y pinch-zoom;
-}
-.cmp-peek-previous{border-radius:14px 2px 2px 14px}
-.cmp-peek-next{border-radius:2px 14px 14px 2px}
-.cmp-peek-photo{
-  position:absolute;
-  top:50%;
-  left:50%;
-  height:100%;
-  aspect-ratio:480/909;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-  filter:brightness(.78) saturate(.9);
-}
-.cmp-peek img{position:absolute;max-width:none;user-select:none;-webkit-user-select:none}
-.cmp-peek:focus-visible{outline-offset:2px}
-.cmp{
-  position:relative;
-  width:100%;
-  min-width:0;
-  aspect-ratio:480/909;
-  border-radius:18px;
-  overflow:hidden;
-  touch-action:pan-y pinch-zoom;
-  cursor:ew-resize;
-  user-select:none;
-  -webkit-user-select:none;
-  background:var(--ink3);
-  --x:50%;
-}
+.cmp{position:relative;aspect-ratio:480/909;max-height:74svh;margin-inline:auto;border-radius:28px 28px 120px 28px;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:var(--ink3);--x:50%}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .bf{clip-path:inset(0 0 0 var(--x))}
 .cmp .hd{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none;z-index:3}
@@ -154,14 +106,10 @@ html:not(.js) .story{height:auto}html:not(.js) .story-pin{position:relative;heig
 .lbl.l-b{right:16px;color:var(--bone)}
 .lbl.l-a{left:16px;color:var(--gold-hi)}
 .cmp:focus-visible{outline-offset:6px}
-.cmp-nav{direction:ltr;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
-.rnd{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:var(--g-gold);color:#1a1306;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 22px rgba(217,184,106,.3);transition:transform .15s,border-color .2s,background .2s}
-.rnd:hover{border-color:var(--gold-hi);transform:scale(1.06)}
-.rnd:active{transform:scale(.96)}
-.rnd svg{width:25px;height:25px}
-.gallery-position{display:grid;justify-items:center;gap:8px;margin-top:10px;color:var(--mute);font:500 14px/1.2 var(--text)}
-.gallery-track{display:block;width:min(180px,54vw);height:4px;border-radius:999px;overflow:hidden;background:#333;direction:rtl}
-.gallery-track>span{display:block;height:100%;width:3.125%;border-radius:inherit;background:var(--g-gold);transition:width .35s var(--e-out)}
+.cmp-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.rnd{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--ink2);color:var(--bone);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.rnd:hover{border-color:var(--gold);background:var(--ink3)}
+.rnd svg{width:22px;height:22px}
 .count{font:700 34px/1 var(--disp);min-width:86px;text-align:center;direction:ltr}
 .count b{color:var(--gold)}
 .nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px}
@@ -247,6 +195,7 @@ form .btn{width:100%;min-height:64px;font-size:21px}
  .big{font-size:min(52vw,40svh);top:9%}
  .hero-copy{padding-inline:40px}
  .sec,.gate,.join{padding-inline:40px}
+ .cmp{max-height:70svh}
 }
 @media(min-width:900px){
  .hero-top{padding:28px 48px 0}
@@ -299,6 +248,10 @@ body{line-height:1.65}
 .nums strong{font-weight:700}
 .nums span{font:600 13px/1.35 var(--text);color:var(--mute)}
 .nums .award span{font-size:12px}
+/* The frame itself never changes height or width when a photo advances.
+   Mobile framing is slightly narrower, like Guy's 480:909 viewer. */
+.cmp-slot{display:grid;place-items:center;width:min(100%,35svh,320px);aspect-ratio:480/909;margin-inline:auto}
+.cmp{aspect-ratio:480/909;max-height:none;width:100%;height:100%}
 .cmp-layer{position:absolute;inset:0;overflow:hidden}
 .cmp .cmp-layer img{inset:auto;width:var(--img-w);height:var(--img-h);max-width:none;object-fit:fill}
 .cmp .af img{left:var(--ax);top:var(--ay)}
@@ -409,7 +362,8 @@ form .btn{margin-top:10px}
  .hero h1{font-size:clamp(90px,8.5vw,140px)}
  .hero .sub{max-width:35ch}
  .hero-copy .tag{font-size:17px}
- .cmp-slot{width:min(100%,47svh,440px)}
+ .cmp-slot{width:min(100%,39.08svh,360px);max-height:74svh}
+ .cmp{max-height:none;width:100%}
  .nums{max-width:380px}
  .how{grid-template-columns:1fr 320px;gap:80px}
  .how .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;margin-top:32px}
