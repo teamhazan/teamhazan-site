@@ -247,19 +247,30 @@ function go(d){k=(k+d+B.length)%B.length;showPhoto()}
 showPhoto();
 $('nx').addEventListener('click',function(){go(1)});
 $('pv').addEventListener('click',function(){go(-1)});
-var gallerySwipe=null;
+// The next photo peeks out on the left in Hebrew. Pull it right into view.
+function swipeStep(start,e){
+  var dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.3)return 0;
+  return dx>0?1:-1;
+}
+var previewTouch=null,previewTouchHandled=false;
 cmpNext.addEventListener('pointerdown',function(e){
-  if(e.pointerType!=='touch')return;
-  gallerySwipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+  previewTouchHandled=false;
+  previewTouch=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
 });
 cmpNext.addEventListener('pointerup',function(e){
-  var start=gallerySwipe;gallerySwipe=null;
+  var start=previewTouch;previewTouch=null;
   if(!start||start.id!==e.pointerId)return;
-  var dx=e.clientX-start.x,dy=e.clientY-start.y;
-  if(Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.3)return;
-  go(dx<0?1:-1);
+  var step=swipeStep(start,e);
+  var tap=Math.abs(e.clientX-start.x)<10&&Math.abs(e.clientY-start.y)<10;
+  previewTouchHandled=true;
+  if(step||tap)go(step||1);
 });
-cmpNext.addEventListener('pointercancel',function(){gallerySwipe=null});
+cmpNext.addEventListener('pointercancel',function(){previewTouch=null});
+cmpNext.addEventListener('click',function(e){
+  if(!previewTouchHandled||e.detail===0)go(1);
+  previewTouchHandled=false;
+});
 function takeManualControl(){
   stopCompare();manualCompare=true;waitPending=false;waitRemaining=0;
 }
@@ -279,6 +290,15 @@ function beginCompareDrag(e){
 cmp.addEventListener('pointerdown',function(e){
   if(e.pointerType==='touch'&&!e.isPrimary){endDrag();return}
   if(e.button!==0)return;
+  if(e.pointerType==='touch'){
+    var rect=cmp.getBoundingClientRect();
+    var handleX=rect.left+rect.width*Number(cmp.getAttribute('aria-valuenow'))/100;
+    if(Math.abs(e.clientX-handleX)>27){
+      stopCompare();
+      cmpTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
+      return;
+    }
+  }
   beginCompareDrag(e);
 });
 cmp.addEventListener('pointermove',function(e){
@@ -290,9 +310,18 @@ function endDrag(){
   drag=false;dragPointer=null;compareRect=null;
 }
 cmp.addEventListener('pointerup',function(e){
+  if(cmpTouch&&cmpTouch.id===e.pointerId){
+    var start=cmpTouch;cmpTouch=null;
+    var step=swipeStep(start,e);
+    if(step){go(step);return}
+    if(Math.abs(e.clientX-start.x)<10&&Math.abs(e.clientY-start.y)<10){
+      takeManualControl();fromEv(e);
+    }else{sweep()}
+    return;
+  }
   if(drag&&e.pointerId===dragPointer)endDrag();
 });
-cmp.addEventListener('pointercancel',endDrag);
+cmp.addEventListener('pointercancel',function(){endDrag();sweep()});
 cmp.addEventListener('lostpointercapture',endDrag);
 cmp.addEventListener('keydown',function(e){
   var m={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5},v=+cmp.getAttribute('aria-valuenow');
