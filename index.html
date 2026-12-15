@@ -18,8 +18,8 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2257788275168144');fbq('track','PageView');
 </script>
-<link rel="stylesheet" href="style.css?v=20261215-peeks">
-<script src="app.js?v=20261215-peeks" defer></script>
+<link rel="stylesheet" href="style.css?v=20261215-dots">
+<script src="app.js?v=20261215-dots" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן</a>
@@ -90,14 +90,13 @@ fbq('init','2257788275168144');fbq('track','PageView');
     <div class="hd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
    </div>
    </div>
-   <p class="compare-hint">תגררו את הקו להשוואה<br>
-    <span>כדי לצפות בשינוי הבא תחליקו את האצבע או לחצו על כפתורי החץ</span></p>
-   <span class="sr" id="galleryPosition" role="status" aria-live="polite" aria-atomic="true">שינוי 1 מתוך 32</span>
    <div class="cmp-nav">
-    <button class="rnd" id="nx" type="button" aria-label="המתאמן הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button class="count" id="motion" type="button" aria-label="עצירת התנועה האוטומטית" aria-pressed="false"><span class="motion-mark" aria-hidden="true">Ⅱ</span><span><b id="ci">01</b>/<span id="ct">32</span></span></button>
-    <button class="rnd" id="pv" type="button" aria-label="המתאמן הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span id="compareDots" class="inside-track" aria-hidden="true"></span>
+    <button id="motion" type="button" aria-label="עצירת התנועה האוטומטית" aria-pressed="false"><span class="motion-mark" aria-hidden="true">Ⅱ</span></button>
    </div>
+   <p class="compare-hint">גררו את הקו להשוואה<br>
+    <span>למעבר בין השינויים, החליקו או לחצו על התמונות שבצדדים</span></p>
+   <span class="sr" id="galleryPosition" role="status" aria-live="polite" aria-atomic="true">שינוי 1 מתוך 32</span>
   </div>
  </div>
 </section>

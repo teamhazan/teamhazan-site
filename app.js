@@ -218,6 +218,27 @@ var sidePhotos=[1,-1].map(function(dir){
   button.onclick=function(){go(dir)};
   return {dir:dir,pic:pic};
 });
+function galleryDots(track,total){
+  var offset=0;
+  var dots=Array.from({length:Math.min(9,total)},function(){
+    var dot=document.createElement('i');
+    dot.setAttribute('aria-hidden','true');
+    track.appendChild(dot);
+    return dot;
+  });
+  return function(current){
+    var first=Math.max(0,Math.min(current-4,total-dots.length)),active=current-first;
+    dots.forEach(function(dot,j){
+      dot.classList.toggle('active',j===active);
+      dot.classList.toggle('fades',(j===0&&first>0)||(j===dots.length-1&&first+dots.length<total));
+    });
+    if(first!==offset&&!RM&&track.getClientRects().length&&track.animate){
+      track.animate([{transform:'translateX('+(first>offset?-10:10)+'px)'},{transform:'translateX(0)'}],{duration:190,easing:'ease-out'});
+    }
+    offset=first;
+  };
+}
+var updateCompareDots=galleryDots($('compareDots'),B.length);
 function showPhoto(){
   stopCompare();
   endDrag();
@@ -235,10 +256,9 @@ function showPhoto(){
   placePhoto(imB,photoPart(photo,false));
   imA.alt=photo.afterAlt||'אחרי תהליך הליווי — שינוי '+(k+1);
   imB.alt=photo.beforeAlt||'לפני תהליך הליווי — שינוי '+(k+1);
-  $('ci').textContent=('0'+(k+1)).slice(-2);
-  $('ct').textContent=B.length;
+  updateCompareDots(k);
   galleryPosition.textContent='שינוי '+(k+1)+' מתוך '+B.length;
-  cmp.setAttribute('aria-label','השוואה לפני ואחרי, שינוי '+(k+1)+' מתוך '+B.length+' — חיצים או החלקה כדי לעבור בין השינויים');
+  cmp.setAttribute('aria-label','השוואה לפני ואחרי, שינוי '+(k+1)+' מתוך '+B.length+' — מקשי החצים להזזת הקו, החלקה או לחיצה על התמונות שבצדדים למעבר בין השינויים');
   updateMotionLabel();setX(sweepFrom);
   Promise.all([imA.decode?imA.decode().catch(function(){}):Promise.resolve(),
     imB.decode?imB.decode().catch(function(){}):Promise.resolve()]).then(function(){
@@ -263,8 +283,6 @@ cmp.appendChild(face);
 peek.className='compare-next';peek.hidden=true;peek.setAttribute('aria-hidden','true');
 peek.appendChild(preview);cmp.appendChild(peek);
 showPhoto();
-$('nx').addEventListener('click',function(){go(1)});
-$('pv').addEventListener('click',function(){go(-1)});
 // Keep vertical scrolling native except when the user grabs the divider.
 function takeManualControl(){
   stopCompare();manualCompare=true;waitPending=false;waitRemaining=0;
@@ -350,13 +368,8 @@ if('IntersectionObserver' in window){
   if(!view||!open)return;
   var frame=view.querySelector('.inside-photo'),cards=Array.from(frame.children);
   var track=view.querySelector('.inside-track'),nav=view.querySelectorAll('button');
-  var current=0,start,offset=0;
-  var dots=cards.slice(0,9).map(function(){
-    var dot=document.createElement('i');
-    dot.setAttribute('aria-hidden','true');
-    track.appendChild(dot);
-    return dot;
-  });
+  var current=0,start;
+  var updateMessageDots=galleryDots(track,cards.length);
   function load(i){
     var photo=cards[(i+cards.length)%cards.length].firstElementChild;
     if(!photo.hasAttribute('src'))photo.src=photo.dataset.src;
@@ -365,17 +378,8 @@ if('IntersectionObserver' in window){
     current=(i+cards.length)%cards.length;
     load(current);
     cards.forEach(function(c,j){c.hidden=j!==current});
-    var progress=100*(current+1)/cards.length;
-    var first=Math.max(0,Math.min(current-4,cards.length-dots.length)),active=current-first;
-    dots.forEach(function(dot,j){
-      dot.classList.toggle('active',j===active);
-      dot.classList.toggle('fades',(j===0&&first>0)||(j===dots.length-1&&first+dots.length<cards.length));
-    });
-    if(first!==offset&&!RM&&view.open&&track.animate){
-      track.animate([{transform:'translateX('+(first>offset?-10:10)+'px)'},{transform:'translateX(0)'}],{duration:190,easing:'ease-out'});
-    }
-    offset=first;
-    track.setAttribute('aria-valuenow',Math.round(progress));
+    updateMessageDots(current);
+    track.setAttribute('aria-valuenow',Math.round(100*(current+1)/cards.length));
     load(current-1);load(current+1);
   }
   open.onclick=function(){show(0);view.showModal()};
