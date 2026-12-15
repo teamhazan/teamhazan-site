@@ -436,19 +436,27 @@ form .btn{margin-top:10px}
 .compare-face,.compare-next{position:absolute;inset:0;background:var(--ink3)}
 .compare-next{pointer-events:none;z-index:6}
 .cmp .compare-next img{inset:auto;position:absolute;max-width:none;object-fit:fill}
-.inbox{max-width:1100px;margin:18px auto 0}
-.inbox-bar{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold-hi);font:600 14px var(--text);font-variant-numeric:tabular-nums}
-.inbox-bar:before,.inbox-bar:after{content:"";height:1px;flex:1;background:linear-gradient(to right,transparent,#d9b86a61)}
-.inbox-bar:before{transform:scaleX(-1)}
-.inbox-bar button{border:1px solid #d9b86a55;border-radius:50%;background:#17150f;color:var(--gold-hi);width:44px;height:44px;font:24px/1 Arial;cursor:pointer}
-.inbox-bar button:hover{background:#302817}
-.messages{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:12px;padding:12px 18px;overscroll-behavior-x:contain;scrollbar-width:none}
-.messages::-webkit-scrollbar{display:none}
-.messages button{flex:0 0 min(73vw,270px);height:202px;display:grid;place-items:center;border:1px solid #d9b86a40;border-radius:21px;padding:9px;background:radial-gradient(ellipse at top right,#302a1c,#151411 75%);scroll-snap-align:start;cursor:zoom-in}
-.messages span{display:block;position:relative;overflow:hidden;width:min(100%,calc(182px * var(--w) / var(--h)));aspect-ratio:var(--w) / var(--h);border-radius:11px}
-.messages span img{position:absolute;max-width:none;width:calc(33900% / var(--w));height:auto;left:calc(-100% * var(--left) / var(--w));top:calc(-100% * var(--top) / var(--h));pointer-events:none}
-#msgView{margin:auto;width:min(94vw,420px);max-height:96dvh;border:1px solid #d9b86a60;border-radius:20px;padding:12px;background:#100f0c;color:white;overscroll-behavior:contain}
-#msgView::backdrop{background:#000d}
-#msgView img{display:block;margin:0 auto 12px;max-height:calc(92dvh - 86px);max-width:100%;width:auto;height:auto;border-radius:12px}
+#inside{display:flex;justify-content:center;padding:0 12px 32px}
+#insideOpen,#msgView button{display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold-hi);border:1px solid #d9b86a66;background:#15130f;border-radius:50px}
+#insideOpen{gap:clamp(7px,2.4vw,14px);padding:13px clamp(10px,4vw,22px);font:600 clamp(14px,4.1vw,18px)/1.4 var(--text)}
+#insideOpen span{font:22px Arial}
+#msgView{margin:auto;width:min(92vw,410px);max-height:94dvh;padding:16px 18px 20px;background:radial-gradient(ellipse at top,#27231b,#10100f 70%);color:#fff;border:1px solid #ffffffa6;border-radius:24px;overscroll-behavior:contain}
+#msgView::backdrop{background:#000e}
+#msgView button{width:44px;height:44px;font:24px/1 Arial}
+#insideOpen:hover,#msgView button:hover{background:#322916;border-color:var(--gold)}
+.inside-head,.inside-nav{display:flex;align-items:center;justify-content:space-between}
+.inside-head strong{font:700 21px var(--text)}
+.inside-track{display:flex;gap:5px;margin:14px 0 18px}
+.inside-track i{height:3px;border-radius:3px;background:#ffffff38;flex:1}
+.inside-track i.on{background:var(--gold-hi)}
+.inside-photo{border-radius:18px;border:1px solid #fff;background:#090909;padding:6px;display:grid;place-items:center;touch-action:pan-y pinch-zoom;user-select:none}
+.inside-photo span{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:var(--w) / var(--h);border-radius:12px}
+.inside-photo span[hidden]{display:none}
+.inside-photo img{position:absolute;max-width:none;width:calc(33900% / var(--w));height:auto;left:calc(-100% * var(--left) / var(--w));top:calc(-100% * var(--top) / var(--h));pointer-events:none}
+.inside-nav{margin-top:18px;font:600 15px var(--text);font-variant-numeric:tabular-nums;color:var(--gold-hi)}
 body:has(#msgView[open]){overflow:hidden}
-.messages::after{content:"";flex:0 0 calc(100% - min(73vw,270px) - 12px)}
+@media(max-height:540px){#msgView{width:min(92vw,310px);padding:8px 12px}.inside-track,.inside-nav{margin:6px 0}.inside-photo span{width:min(100%,calc((90dvh - 142px)*var(--w)/var(--h)))}}
+/* Keep controls still across screenshots of different heights. */
+.inside-photo{position:relative;background:transparent;border:0;padding:0;aspect-ratio:1}
+.inside-photo span{width:calc(100% - 16px);box-shadow:0 0 0 6px #090909,0 0 0 7px #fff}
+@media(max-height:540px){.inside-photo{aspect-ratio:auto;height:calc(90dvh - 134px)}.inside-photo span{width:min(calc(100% - 16px),calc((90dvh - 150px)*var(--w)/var(--h)))}}

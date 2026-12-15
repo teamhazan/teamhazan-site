@@ -328,47 +328,43 @@ if('IntersectionObserver' in window){
   compareObserver.observe(cmp);
 }else{cmpVisible=true;sweep()}
 
-/* Native RTL message strip. Enlarge the original without leaving the page. */
+/* Only request screenshots when the visitor opens the viewer. */
 (function(){
-  var rail=document.querySelector('.messages'),view=$('msgView');
-  if(!rail||!view)return;
-  var cards=Array.from(rail.children),nav=document.querySelectorAll('.inbox-bar button');
-  var index=0,opened=0,large=view.querySelector('img');
-  function cycle(i){return (i+cards.length)%cards.length}
-  function move(i){
-    var card=cards[cycle(i)];
-    rail.scrollBy({left:card.getBoundingClientRect().right-rail.getBoundingClientRect().right+18,behavior:RM||i<0||i>=cards.length?'instant':'smooth'});
+  var view=$('msgView'),open=$('insideOpen');
+  if(!view||!open)return;
+  var frame=view.querySelector('.inside-photo'),cards=Array.from(frame.children);
+  var track=view.querySelector('.inside-track'),nav=view.querySelectorAll('button');
+  var dots=cards.map(function(){return track.appendChild(document.createElement('i'))});
+  var current=0,start;
+  function load(i){
+    var photo=cards[(i+cards.length)%cards.length].firstElementChild;
+    if(!photo.hasAttribute('src'))photo.src=photo.dataset.src;
   }
-  function count(){
-    var edge=rail.getBoundingClientRect().right-18;
-    index=cards.findIndex(function(c){return c.getBoundingClientRect().left<edge-c.offsetWidth/2});
-    index=Math.max(0,index);
-    if(Math.abs(rail.scrollLeft)+rail.clientWidth>=rail.scrollWidth-2)index=cards.length-1;
-    $('msgCount').textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
-  }
-  rail.addEventListener('scroll',count,{passive:true});
-  nav[0].onclick=function(){move(index-1)};
-  nav[1].onclick=function(){move(index+1)};
   function show(i){
-    opened=cycle(i);
-    var photo=cards[opened].querySelector('img');
-    large.src=photo.src;large.alt=photo.alt;
-    if(!view.open)view.showModal();
+    current=(i+cards.length)%cards.length;
+    load(current);
+    cards.forEach(function(c,j){c.hidden=j!==current;dots[j].classList.toggle('on',j===current)});
+    $('msgCount').textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    load(current-1);load(current+1);
   }
-  cards.forEach(function(c,i){c.onclick=function(){show(i)}});
-  nav[2].onclick=function(){show(opened-1)};
-  nav[3].onclick=function(){view.close()};
-  nav[4].onclick=function(){show(opened+1)};
-  view.addEventListener('click',function(e){if(e.target===view)view.close()});
-  view.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(opened+(e.key==='ArrowLeft'?1:-1))}
+  open.onclick=function(){show(0);view.showModal()};
+  nav[0].onclick=function(){view.close()};
+  nav[1].onclick=function(){show(current-1)};
+  nav[2].onclick=function(){show(current+1)};
+  view.addEventListener('click',function(e){
+    if(e.target!==view)return;
+    var r=view.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)view.close();
   });
-  var start;
-  large.addEventListener('touchstart',function(e){start=e.touches.length===1?e.touches[0]:null},{passive:true});
-  large.addEventListener('touchend',function(e){
+  view.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowLeft'?1:-1))}
+  });
+  frame.addEventListener('touchstart',function(e){start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  frame.addEventListener('touchcancel',function(){start=null},{passive:true});
+  frame.addEventListener('touchend',function(e){
     if(!start||e.touches.length)return;
     var dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(opened+(dx>0?1:-1));
+    if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy))show(current+(dx>0?1:-1));
     start=null;
   },{passive:true});
 })();

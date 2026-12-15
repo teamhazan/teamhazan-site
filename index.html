@@ -18,8 +18,8 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2257788275168144');fbq('track','PageView');
 </script>
-<link rel="stylesheet" href="style.css?v=20261215-touch1">
-<script src="app.js?v=20261215-touch1" defer></script>
+<link rel="stylesheet" href="style.css?v=20261215-inside">
+<script src="app.js?v=20261215-inside" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן</a>
@@ -168,23 +168,6 @@ fbq('init','2257788275168144');fbq('track','PageView');
    <figure class="bub"><q>הוריד לי המון דאגות ותמך בי לאורך כל הדרך</q><cite data-name="איליי אלמלם" aria-label="איליי אלמלם, 17, הכנה לתחרות פיתוח גוף">איליי<span> · 17 · הכנה לתחרות</span></cite></figure>
   </div></div>
  </div>
- <div class="inbox" role="region" aria-label="צילומי הודעות ממתאמנים">
-  <div class="inbox-bar"><button type="button" aria-label="הודעה קודמת">→</button><span dir="ltr" id="msgCount">01 / 08</span><button type="button" aria-label="הודעה הבאה">←</button></div>
-  <div class="messages">
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 1 מתוך 8"><span style="--w:252;--h:183;--left:81;--top:172"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-1.jpg" alt="הביטחון עלה ואנשים שהכירו אותי לפני שנה רואים את השינוי"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 2 מתוך 8"><span style="--w:251;--h:164;--left:82;--top:191"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-2.jpg" alt="פחדתי להעלות משקל ושברתי שיא בדדליפט"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 3 מתוך 8"><span style="--w:323;--h:150;--left:14;--top:303"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-3.jpg" alt="חזן בוקר טוב אח, אני הכי חטוב בעולם חחחח"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 4 מתוך 8"><span style="--w:252;--h:121;--left:82;--top:144"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-4.jpg" alt="איך התחפושת ישבה על הגוף ועלתה לי תחושת הביטחון"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 5 מתוך 8"><span style="--w:241;--h:239;--left:92;--top:116"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-5.jpg" alt="נועם מאמן חרא… למדתי להמשיך לבד ואפילו לעזור לאחרים"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 6 מתוך 8"><span style="--w:273;--h:136;--left:65;--top:78"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-6.jpg" alt="אחרי ארבעה חודשים שנתקעתי הגעתי לשבעים קילו"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 7 מתוך 8"><span style="--w:238;--h:86;--left:95;--top:269"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-7.jpg" alt="פחות נפוח, פחות עצבני, מפוקס כזה"></span></button>
-   <button type="button" aria-haspopup="dialog" aria-label="הגדלת הודעה 8 מתוך 8"><span style="--w:251;--h:87;--left:82;--top:249"><img loading="lazy" decoding="async" width="339" height="604" src="media/note-8.jpg" alt="מישהי החמיאה לי על החיטוב בזמן שאני עולה במשקל"></span></button>
-  </div>
- </div>
- <dialog id="msgView" aria-label="צילום הודעה מוגדל" dir="rtl">
-  <img alt="">
-  <div class="inbox-bar"><button type="button" aria-label="הקודמת">→</button><button type="button" autofocus aria-label="סגירה">×</button><button type="button" aria-label="הבאה">←</button></div>
- </dialog>
  <a class="review-cta" href="#join">בוא נדבר על המטרה שלך <span aria-hidden="true">←</span></a>
 </section>
 
@@ -220,6 +203,27 @@ fbq('init','2257788275168144');fbq('track','PageView');
   <div class="ok" id="ok" tabindex="-1" role="status"><h3 class="gold">תודה, נדבר בקרוב.</h3><p>נחזור אליך לשיחת התאמה.<br>אפשר גם <a href="https://wa.me/message/AMMTM6HVZVWWD1">לכתוב לנו בוואטסאפ</a>.</p></div>
  </div>
 </section>
+<div id="inside">
+ <button type="button" id="insideOpen" aria-haspopup="dialog" aria-controls="msgView">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.5 8.5 0 0 1-12 7.8L3 20l1.4-4.8A8.5 8.5 0 1 1 20 11Z"/><path stroke-width="2.5" stroke-linecap="round" d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+  בואו תראו איך זה נראה מבפנים <span aria-hidden="true">←</span>
+ </button>
+</div>
+<dialog id="msgView" aria-labelledby="insideTitle" dir="rtl">
+ <div class="inside-head"><strong id="insideTitle">תלונות מהצוות</strong><button type="button" autofocus aria-label="סגירה">×</button></div>
+ <div class="inside-track" aria-hidden="true"></div>
+ <div class="inside-photo">
+  <span style="--w:252;--h:183;--left:81;--top:172"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-1.jpg" alt="הביטחון עלה ואנשים שהכירו אותי לפני שנה רואים את השינוי"></span>
+  <span style="--w:251;--h:164;--left:82;--top:191"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-2.jpg" alt="פחדתי להעלות משקל ושברתי שיא בדדליפט"></span>
+  <span style="--w:323;--h:150;--left:14;--top:303"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-3.jpg" alt="חזן בוקר טוב אח, אני הכי חטוב בעולם חחחח"></span>
+  <span style="--w:252;--h:121;--left:82;--top:144"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-4.jpg" alt="איך התחפושת ישבה על הגוף ועלתה לי תחושת הביטחון"></span>
+  <span style="--w:241;--h:239;--left:92;--top:116"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-5.jpg" alt="נועם מאמן חרא… למדתי להמשיך לבד ואפילו לעזור לאחרים"></span>
+  <span style="--w:273;--h:136;--left:65;--top:78"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-6.jpg" alt="אחרי ארבעה חודשים שנתקעתי הגעתי לשבעים קילו"></span>
+  <span style="--w:238;--h:86;--left:95;--top:269"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-7.jpg" alt="פחות נפוח, פחות עצבני, מפוקס כזה"></span>
+  <span style="--w:251;--h:87;--left:82;--top:249"><img draggable="false" decoding="async" width="339" height="604" data-src="media/note-8.jpg" alt="מישהי החמיאה לי על החיטוב בזמן שאני עולה במשקל"></span>
+ </div>
+ <div class="inside-nav"><button type="button" aria-label="הודעה קודמת">→</button><output id="msgCount" dir="ltr"></output><button type="button" aria-label="הודעה הבאה">←</button></div>
+</dialog>
 </main>
 <footer class="foot"><img src="media/logo.png" alt="" width="34" height="33" loading="lazy">Team Hazan · נועם חזן · <a href="https://www.teamhazan.com/">teamhazan.com</a></footer>
 <div class="sticky hide" id="st"><a class="btn" href="#join">צרף אותי לצוות</a></div>
