@@ -209,12 +209,7 @@ function updateMotionLabel(){
 }
 function showPhoto(){
   stopCompare();
-  cmpTouch=null;
-  if(drag){
-    var oldPointer=dragPointer;drag=false;dragPointer=null;
-    if(cmp.hasPointerCapture&&cmp.hasPointerCapture(oldPointer))cmp.releasePointerCapture(oldPointer);
-  }
-  compareRect=null;
+  endDrag();
   sweepElapsed=0;sweepFinished=false;manualCompare=false;waitPending=false;waitRemaining=0;
   sweepFrom=RM||motionPaused?50:3;sweepLeadIn=sweepFrom===3?0:320;
   photoReady=false;
@@ -236,73 +231,88 @@ function showPhoto(){
     cmp.setAttribute('aria-busy','false');
     if(!photoReady){scheduleNext(2000);return}
     sweep();
-    var followingPhoto=B[(k+1)%B.length],following=new Image();
-    following.src='media/'+photoPart(followingPhoto,true).src;
-    if(followingPhoto.before){var followingBefore=new Image();followingBefore.src='media/'+photoPart(followingPhoto,false).src}
+    [-1,1].forEach(function(dir){
+      var next=B[(k+dir+B.length)%B.length];
+      var front=photoPart(next,true).src,back=photoPart(next,false).src;
+      new Image().src='media/'+front;
+      if(front!==back)new Image().src='media/'+back;
+    });
   });
 }
 function go(d){k=(k+d+B.length)%B.length;showPhoto()}
+var face=document.createElement('div'),peek=document.createElement('div'),preview=new Image();
+face.className='compare-face';
+while(cmp.firstChild)face.appendChild(cmp.firstChild);
+cmp.appendChild(face);
+peek.className='compare-next';peek.hidden=true;peek.setAttribute('aria-hidden','true');
+peek.appendChild(preview);cmp.appendChild(peek);
 showPhoto();
 $('nx').addEventListener('click',function(){go(1)});
 $('pv').addEventListener('click',function(){go(-1)});
-// A horizontal touch swipe away from the divider navigates between photos.
-function swipeStep(start,e){
-  var dx=e.clientX-start.x,dy=e.clientY-start.y;
-  if(Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.3)return 0;
-  return dx>0?1:-1;
-}
+// Keep vertical scrolling native except when the user grabs the divider.
 function takeManualControl(){
   stopCompare();manualCompare=true;waitPending=false;waitRemaining=0;
 }
-function fromEv(e){
-  // Cache geometry for the whole gesture: no layout reads between visual writes.
-  var r=compareRect||cmp.getBoundingClientRect();
-  if(r.width)setX((e.clientX-r.left)/r.width*100);
+function endDrag(){
+  cmpTouch=null;drag=false;dragPointer=null;compareRect=null;
+  face.style.transform='';peek.hidden=true;
 }
-function beginCompareDrag(e){
-  takeManualControl();drag=true;dragPointer=e.pointerId;
-  compareRect=cmp.getBoundingClientRect();
-  // Capture on the first contact, as the working reference does. Capturing
-  // only after a move loses the gesture on iOS Safari's pointer arbitration.
-  if(cmp.setPointerCapture)try{cmp.setPointerCapture(e.pointerId)}catch(_){}
-  fromEv(e);
-}
+var grabOffset=0,settle;
 cmp.addEventListener('pointerdown',function(e){
-  if(e.pointerType==='touch'&&!e.isPrimary){endDrag();return}
-  if(e.button!==0)return;
-  if(e.pointerType==='touch'){
-    var rect=cmp.getBoundingClientRect();
-    var handleX=rect.left+rect.width*Number(cmp.getAttribute('aria-valuenow'))/100;
-    if(Math.abs(e.clientX-handleX)>27){
-      stopCompare();
-      cmpTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
-      return;
-    }
+  if(!e.isPrimary||e.button!==0||drag||cmpTouch)return;
+  if(settle)settle.cancel();
+  stopCompare();
+  compareRect=cmp.getBoundingClientRect();
+  if(e.target.closest('.hd')||e.pointerType==='mouse'){
+    takeManualControl();drag=true;dragPointer=e.pointerId;
+    grabOffset=e.target.closest('.hd')?e.clientX-cmp.querySelector('.hd').getBoundingClientRect().left:0;
+    if(!grabOffset)setX((e.clientX-compareRect.left)*100/compareRect.width);
+  }else{
+    cmpTouch={id:e.pointerId,x:e.clientX,y:e.clientY,dir:0};
   }
-  beginCompareDrag(e);
+  try{cmp.setPointerCapture(e.pointerId)}catch(_){}
 });
 cmp.addEventListener('pointermove',function(e){
-  if(drag&&e.pointerId===dragPointer)fromEv(e);
-});
-function endDrag(){
-  cmpTouch=null;
-  if(!drag)return;
-  drag=false;dragPointer=null;compareRect=null;
-}
-cmp.addEventListener('pointerup',function(e){
-  if(cmpTouch&&cmpTouch.id===e.pointerId){
-    var start=cmpTouch;cmpTouch=null;
-    var step=swipeStep(start,e);
-    if(step){go(step);return}
-    if(Math.abs(e.clientX-start.x)<10&&Math.abs(e.clientY-start.y)<10){
-      takeManualControl();fromEv(e);
-    }else{sweep()}
+  if(drag&&dragPointer===e.pointerId){
+    setX((e.clientX-grabOffset-compareRect.left)*100/compareRect.width);
     return;
   }
-  if(drag&&e.pointerId===dragPointer)endDrag();
+  var t=cmpTouch;
+  if(!t||t.id!==e.pointerId||t.vertical)return;
+  var dx=e.clientX-t.x,dy=e.clientY-t.y,w=compareRect.width;
+  if(!t.dir){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
+    if(Math.abs(dy)>Math.abs(dx)){t.vertical=true;return}
+  }
+  var dir=dx>0?1:-1;
+  if(t.dir!==dir){
+    t.dir=dir;
+    placePhoto(preview,photoPart(B[(k+dir+B.length)%B.length],false));
+  }
+  if(RM)return;
+  dx=Math.min(w,Math.max(-w,dx));
+  peek.hidden=false;
+  face.style.transform='translate3d('+dx+'px,0,0)';
+  peek.style.transform='translate3d('+(dx-dir*w)+'px,0,0)';
 });
-cmp.addEventListener('pointercancel',function(){endDrag();sweep()});
-cmp.addEventListener('lostpointercapture',endDrag);
+cmp.addEventListener('pointerup',function(e){
+  if(drag&&dragPointer===e.pointerId){endDrag();return}
+  var t=cmpTouch;
+  if(!t||t.id!==e.pointerId)return;
+  var dx=e.clientX-t.x,dy=e.clientY-t.y;
+  var commit=!t.vertical&&Math.abs(dx)>=Math.min(32,compareRect.width*.12)&&Math.abs(dx)>Math.abs(dy);
+  var from=face.style.transform;
+  endDrag();
+  if(commit)go(dx>0?1:-1);else sweep();
+  if(!RM&&from&&face.animate){
+    settle=face.animate([{transform:commit?'translateX('+(dx>0?-18:18)+'px)':from},{transform:'translateX(0)'}],{duration:135,easing:'ease-out'});
+  }
+});
+function cancelCompare(e){
+  if(dragPointer===e.pointerId||(cmpTouch&&cmpTouch.id===e.pointerId)){endDrag();sweep()}
+}
+cmp.addEventListener('pointercancel',cancelCompare);
+cmp.addEventListener('lostpointercapture',cancelCompare);
 cmp.addEventListener('keydown',function(e){
   var m={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5},v=+cmp.getAttribute('aria-valuenow');
   if(e.key in m||e.key==='Home'||e.key==='End'){
@@ -317,6 +327,51 @@ if('IntersectionObserver' in window){
   },{threshold:[0,.35]});
   compareObserver.observe(cmp);
 }else{cmpVisible=true;sweep()}
+
+/* Native RTL message strip. Enlarge the original without leaving the page. */
+(function(){
+  var rail=document.querySelector('.messages'),view=$('msgView');
+  if(!rail||!view)return;
+  var cards=Array.from(rail.children),nav=document.querySelectorAll('.inbox-bar button');
+  var index=0,opened=0,large=view.querySelector('img');
+  function cycle(i){return (i+cards.length)%cards.length}
+  function move(i){
+    var card=cards[cycle(i)];
+    rail.scrollBy({left:card.getBoundingClientRect().right-rail.getBoundingClientRect().right+18,behavior:RM||i<0||i>=cards.length?'instant':'smooth'});
+  }
+  function count(){
+    var edge=rail.getBoundingClientRect().right-18;
+    index=cards.findIndex(function(c){return c.getBoundingClientRect().left<edge-c.offsetWidth/2});
+    index=Math.max(0,index);
+    if(Math.abs(rail.scrollLeft)+rail.clientWidth>=rail.scrollWidth-2)index=cards.length-1;
+    $('msgCount').textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  }
+  rail.addEventListener('scroll',count,{passive:true});
+  nav[0].onclick=function(){move(index-1)};
+  nav[1].onclick=function(){move(index+1)};
+  function show(i){
+    opened=cycle(i);
+    var photo=cards[opened].querySelector('img');
+    large.src=photo.src;large.alt=photo.alt;
+    if(!view.open)view.showModal();
+  }
+  cards.forEach(function(c,i){c.onclick=function(){show(i)}});
+  nav[2].onclick=function(){show(opened-1)};
+  nav[3].onclick=function(){view.close()};
+  nav[4].onclick=function(){show(opened+1)};
+  view.addEventListener('click',function(e){if(e.target===view)view.close()});
+  view.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(opened+(e.key==='ArrowLeft'?1:-1))}
+  });
+  var start;
+  large.addEventListener('touchstart',function(e){start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  large.addEventListener('touchend',function(e){
+    if(!start||e.touches.length)return;
+    var dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(opened+(dx>0?1:-1));
+    start=null;
+  },{passive:true});
+})();
 
 /* Original video, inline. Never hide the play control unless playback succeeds. */
 $('play').addEventListener('click',function(){
@@ -427,7 +482,7 @@ function touchViewportUnchanged(tap){
 function touchStayedNear(tap,t){return t&&t.identifier===tap.id&&Math.abs(t.clientX-tap.x)<=12&&Math.abs(t.clientY-tap.y)<=12}
 document.addEventListener('touchstart',function(e){
   // This also sees a second finger that starts OUTSIDE the active surface.
-  if(e.touches.length!==1){resetTouchTap();if(drag||cmpTouch)endDrag()}
+  if(e.touches.length!==1){resetTouchTap();if(drag||cmpTouch){endDrag();sweep()}}
   else if(!e.target.closest||!e.target.closest('.cmp-nav,#cmp,.quote-window'))resetTouchTap();
 },{passive:true,capture:true});
 addEventListener('scroll',resetTouchTap,{passive:true});
