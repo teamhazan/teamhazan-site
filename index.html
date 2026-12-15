@@ -18,8 +18,8 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2257788275168144');fbq('track','PageView');
 </script>
-<link rel="stylesheet" href="style.css?v=20261215-gallery">
-<script src="app.js?v=20261215-inside" defer></script>
+<link rel="stylesheet" href="style.css?v=20261215-progress">
+<script src="app.js?v=20261215-progress" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן</a>
@@ -211,7 +211,6 @@ fbq('init','2257788275168144');fbq('track','PageView');
 </div>
 <dialog id="msgView" aria-labelledby="insideTitle" dir="rtl">
  <div class="inside-head"><strong id="insideTitle">תלונות מהצוות</strong><button type="button" autofocus aria-label="סגירה">×</button></div>
- <div class="inside-track" aria-hidden="true"></div>
  <div class="inside-photo">
   <span hidden style="--w:192;--h:141;--left:54;--top:127"><img draggable="false" decoding="async" width="339" height="604" data-src="media/story-01.jpg" alt="הביטחון עלה והחברים שמו לב שאני פורח"></span>
   <span hidden style="--w:195;--h:301;--left:53;--top:44"><img draggable="false" decoding="async" width="339" height="604" data-src="media/story-04.jpg" alt="ירדתי מעל חמישה קילו והגעתי לשמונה חזרות מתח עם עוד חמישה קילו"></span>
@@ -228,7 +227,7 @@ fbq('init','2257788275168144');fbq('track','PageView');
   <span hidden style="--w:185;--h:185;--left:61;--top:84"><img draggable="false" decoding="async" width="339" height="604" data-src="media/story-13.jpg" alt="נועם מאמן חרא… למדתי להמשיך לבד ואפילו לעזור לאחרים"></span>
   <span hidden style="--w:199;--h:173;--left:51;--top:82"><img draggable="false" decoding="async" width="339" height="604" data-src="media/story-14.jpg" alt="מתאמן לשעבר מספר שלמד להכיר את עצמו ולהתאמן באופן עצמאי"></span>
  </div>
- <div class="inside-nav"><button type="button" aria-label="הודעה קודמת">→</button><output id="msgCount" dir="ltr"></output><button type="button" aria-label="הודעה הבאה">←</button></div>
+ <div class="inside-nav"><button type="button" aria-label="הודעה קודמת">→</button><span class="inside-track" role="progressbar" aria-label="התקדמות בגלריה" aria-valuemin="0" aria-valuemax="100"></span><button type="button" aria-label="הודעה הבאה">←</button></div>
 </dialog>
 </main>
 <footer class="foot"><img src="media/logo.png" alt="" width="34" height="33" loading="lazy">Team Hazan · נועם חזן · <a href="https://www.teamhazan.com/">teamhazan.com</a></footer>

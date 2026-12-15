@@ -334,7 +334,6 @@ if('IntersectionObserver' in window){
   if(!view||!open)return;
   var frame=view.querySelector('.inside-photo'),cards=Array.from(frame.children);
   var track=view.querySelector('.inside-track'),nav=view.querySelectorAll('button');
-  var dots=cards.map(function(){return track.appendChild(document.createElement('i'))});
   var current=0,start;
   function load(i){
     var photo=cards[(i+cards.length)%cards.length].firstElementChild;
@@ -343,8 +342,10 @@ if('IntersectionObserver' in window){
   function show(i){
     current=(i+cards.length)%cards.length;
     load(current);
-    cards.forEach(function(c,j){c.hidden=j!==current;dots[j].classList.toggle('on',j===current)});
-    $('msgCount').textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    cards.forEach(function(c,j){c.hidden=j!==current});
+    var progress=100*(current+1)/cards.length;
+    track.style.setProperty('--progress',progress+'%');
+    track.setAttribute('aria-valuenow',Math.round(progress));
     load(current-1);load(current+1);
   }
   open.onclick=function(){show(0);view.showModal()};
@@ -574,4 +575,3 @@ f.addEventListener('submit',function(e){
   });
 });
 })();
-
