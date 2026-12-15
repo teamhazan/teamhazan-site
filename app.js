@@ -207,6 +207,17 @@ function updateMotionLabel(){
   motion.setAttribute('aria-label',action+' — שינוי '+(k+1)+' מתוך '+B.length);
   motion.querySelector('.motion-mark').textContent=motionPaused?'▷':'Ⅱ';
 }
+// The previews share the comparison's crop and never cover its drag target.
+var sidePhotos=[1,-1].map(function(dir){
+  var button=document.createElement('button'),pic=new Image();
+  button.type='button';
+  button.className='side-photo '+(dir===1?'side-next':'side-prev');
+  button.setAttribute('aria-label',dir===1?'הצצה לשינוי הבא':'הצצה לשינוי הקודם');
+  pic.alt='';pic.decoding='async';pic.draggable=false;
+  button.appendChild(pic);cmp.parentElement.appendChild(button);
+  button.onclick=function(){go(dir)};
+  return {dir:dir,pic:pic};
+});
 function showPhoto(){
   stopCompare();
   endDrag();
@@ -215,6 +226,11 @@ function showPhoto(){
   photoReady=false;
   cmp.setAttribute('aria-busy','true');
   var token=++changeToken,photo=B[k];
+  sidePhotos.forEach(function(side){
+    var item=B[(k+side.dir+B.length)%B.length];
+    side.pic.loading='lazy';
+    placePhoto(side.pic,photoPart(item,side.dir<0));
+  });
   placePhoto(imA,photoPart(photo,true));
   placePhoto(imB,photoPart(photo,false));
   imA.alt=photo.afterAlt||'אחרי תהליך הליווי — שינוי '+(k+1);
@@ -334,7 +350,13 @@ if('IntersectionObserver' in window){
   if(!view||!open)return;
   var frame=view.querySelector('.inside-photo'),cards=Array.from(frame.children);
   var track=view.querySelector('.inside-track'),nav=view.querySelectorAll('button');
-  var current=0,start;
+  var current=0,start,offset=0;
+  var dots=cards.slice(0,9).map(function(){
+    var dot=document.createElement('i');
+    dot.setAttribute('aria-hidden','true');
+    track.appendChild(dot);
+    return dot;
+  });
   function load(i){
     var photo=cards[(i+cards.length)%cards.length].firstElementChild;
     if(!photo.hasAttribute('src'))photo.src=photo.dataset.src;
@@ -344,7 +366,15 @@ if('IntersectionObserver' in window){
     load(current);
     cards.forEach(function(c,j){c.hidden=j!==current});
     var progress=100*(current+1)/cards.length;
-    track.style.setProperty('--progress',progress+'%');
+    var first=Math.max(0,Math.min(current-4,cards.length-dots.length)),active=current-first;
+    dots.forEach(function(dot,j){
+      dot.classList.toggle('active',j===active);
+      dot.classList.toggle('fades',(j===0&&first>0)||(j===dots.length-1&&first+dots.length<cards.length));
+    });
+    if(first!==offset&&!RM&&view.open&&track.animate){
+      track.animate([{transform:'translateX('+(first>offset?-10:10)+'px)'},{transform:'translateX(0)'}],{duration:190,easing:'ease-out'});
+    }
+    offset=first;
     track.setAttribute('aria-valuenow',Math.round(progress));
     load(current-1);load(current+1);
   }
