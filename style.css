@@ -418,9 +418,10 @@ form .btn{margin-top:10px}
 
 /* Only the divider owns a drag. The rest of the photo scrolls normally. */
 .cmp{cursor:grab;-webkit-touch-callout:none}
-.cmp .hd{pointer-events:auto;touch-action:none;cursor:ew-resize;z-index:5}
-.cmp .hd::after{content:"";position:absolute;inset:0 -13px}
-.cmp .hd span{touch-action:none}
+.cmp .hd{pointer-events:none;z-index:5}
+
+.cmp .hd span{touch-action:none;pointer-events:auto;cursor:ew-resize;width:44px;height:52px;border-radius:16px;background:#171613e8;border:1px solid var(--gold-hi)}
+.cmp .hd span::before{content:"";width:2px;height:17px;background:var(--gold-hi);box-shadow:5px 0 var(--gold-hi),-5px 0 var(--gold-hi);border-radius:2px}
 .cmp .hd svg{pointer-events:none}
 .compare-face,.compare-next{position:absolute;inset:0;background:var(--ink3)}
 .compare-next{pointer-events:none;z-index:6}
@@ -456,23 +457,17 @@ body:has(#msgView[open]){overflow:hidden}
 .inside-photo .after-story::before{content:"";position:absolute;z-index:1;inset:calc(2 / 453 * 100%) calc(23 / 254 * 100%);border-radius:10px;background:url("media/story-after.jpg") 94.8% 79.8% / 242.42% auto no-repeat;pointer-events:none}
 .inside-photo .after-story::after{z-index:2;box-shadow:0 0 0 1px #fff}
 
-/* Portrait frames with tappable edges. */
+/* Comparison and testimonial frames */
 .cmp-wrap{overflow:clip;padding-block:9px;min-width:0}
-.cmp-slot{position:relative;width:min(82%,35svh,320px)}
-@media(min-width:900px){.cmp-slot{width:min(79%,39.08svh,360px)}}
-.cmp,.side-photo,.inside-photo{border-radius:28px;box-shadow:0 0 0 4px #161616,0 0 0 5px #474541,0 6px 14px #0008}
-.side-photo{position:absolute;top:3%;width:94%;height:94%;overflow:hidden;padding:0;border:0;background:#141414;opacity:.54;cursor:pointer;touch-action:pan-y pinch-zoom}
-.side-photo img{position:absolute;max-width:none;pointer-events:none}
-.side-next{right:calc(100% + 18px)}
-.side-prev{left:calc(100% + 18px)}
-.side-photo:hover,.side-photo:focus-visible{opacity:.85}
-.side-photo:focus-visible{outline:2px solid var(--gold)}
+.cmp-slot{position:relative;width:min(calc(100% - clamp(92px,23vw,124px)),29svh,298px)}
+@media(min-width:900px){.cmp-slot{width:min(calc(100% - 162px),32svh,324px)}}
+.cmp,.inside-photo{border-radius:28px;box-shadow:0 0 0 4px #161616,0 0 0 5px #474541,0 6px 14px #0008}
 .inside-photo{border:1px solid #ffffff85;border-radius:22px}
 @media(max-width:355px){.inside-track{gap:3px}.inside-track i{width:5px}.inside-track i.active{width:15px}}
 @media(max-height:540px) and (orientation:landscape){.inside-track{gap:3px}.inside-track i{width:4px}.inside-track i.active{width:12px}}
 .compare-hint{margin-inline:0}
 @media(max-width:599px){
- .cmp-wrap{width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px}
+ .cmp-wrap{width:calc(100% + 40px);max-width:none;margin-inline:-20px;padding-inline:20px}
  .compare-hint{margin-inline:-12px}
 }
 
@@ -481,3 +476,23 @@ body:has(#msgView[open]){overflow:hidden}
 #motion:hover,#motion:focus-visible{color:var(--gold-hi)}
 #motion:disabled{display:none}
 .cmp-nav+.compare-hint{margin-top:0}
+
+.cmp .lbl{font-size:14px;padding:7px 11px;top:12px}
+.cmp .l-a{left:10px}
+.cmp .l-b{right:10px}
+
+/* Use the existing next/previous controls as generous touch targets. */
+.side-photo{position:absolute;top:50%;transform:translateY(-50%);width:clamp(46px,13vw,56px);height:min(45%,174px);border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center;touch-action:manipulation}
+.side-photo img,.cmp .hd svg,.compare-hint span,.compare-hint br{display:none}
+.side-next{right:calc(100% + clamp(11px,3.2vw,19px))}
+.side-prev{left:calc(100% + clamp(11px,3.2vw,19px))}
+.side-photo::before,.side-photo::after{content:"";grid-area:1/1;pointer-events:none}
+.side-photo::before{width:100%;aspect-ratio:1;border-radius:50%;background:#19160f;box-shadow:inset 0 0 0 1px #b69b60}
+.side-next::before{background:var(--g-gold);box-shadow:0 0 22px #d9b86a20}
+.side-photo::after{width:52%;aspect-ratio:1;background:var(--gold-hi);clip-path:polygon(8% 45%,71% 45%,47% 21%,54% 14%,90% 50%,54% 86%,47% 79%,71% 55%,8% 55%)}
+.side-next::after{transform:rotate(180deg);background:#161107}
+.side-photo:active{transform:translateY(-50%) scale(.94)}
+@media(hover:hover){.side-photo:hover{filter:brightness(1.22)}}
+.cmp-nav+.compare-hint{font-size:0;margin-top:-3px}
+.compare-hint::before{content:"החליקו לשינוי הבא";color:var(--gold-hi);font:600 17px/1.5 var(--text)}
+@media(min-width:600px) and (max-width:899px){.cmp-slot{width:min(calc(100% - 162px),29svh,298px)}}
