@@ -570,7 +570,7 @@ if('IntersectionObserver' in window){
 
 /* Existing Make integration; original age/goal fields and commitment restored.
    Each submitted value comes from the visitor's actual selection.
-   no-cors yields an opaque response, NOT proof of receipt in the CRM. */
+   Success is shown only after Make confirms a saved row in the lead sheet. */
 var params=new URLSearchParams(location.search),f=$('f'),submit=$('s'),busy=false;
 function err(id,msg){
   $(id+'-e').textContent=msg;$(id).setAttribute('aria-invalid',msg?'true':'false');return !msg;
@@ -598,8 +598,12 @@ f.addEventListener('submit',function(e){
     utm_campaign:params.get('utm_campaign')||'ישיר',
     utm_content:params.get('utm_content')||'',test:params.get('test')==='1'?'1':'0'
   });
-  var abort=new AbortController(),timeout=setTimeout(function(){abort.abort()},15000);
-  fetch(f.action,{method:'POST',mode:'no-cors',body:body,signal:abort.signal}).then(function(){
+  var abort=new AbortController(),timeout=setTimeout(function(){abort.abort()},30000);
+  fetch(f.action,{method:'POST',mode:'cors',credentials:'omit',body:body,signal:abort.signal}).then(function(response){
+    if(!response.ok)throw new Error('Lead storage not confirmed');
+    return response.json();
+  }).then(function(receipt){
+    if(!receipt||receipt.ok!==true||receipt.stored!==true||receipt.receipt!=='teamhazan-lead-v1')throw new Error('Lead storage receipt missing');
     clearTimeout(timeout);
     if(params.get('test')!=='1'&&window.fbq)fbq('track','Lead',{content_name:'ליווי אישי'});
     f.hidden=true;f.style.display='none';$('ok').style.display='block';$('ok').focus();
