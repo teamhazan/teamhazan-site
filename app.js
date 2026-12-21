@@ -572,6 +572,27 @@ if('IntersectionObserver' in window){
    Each submitted value comes from the visitor's actual selection.
    Success is shown only after Make confirms a saved row in the lead sheet. */
 var params=new URLSearchParams(location.search),f=$('f'),submit=$('s'),busy=false;
+var attributionKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing_page'];
+function captureLeadAttribution(query,landingPage,storage,isTest){
+  var current={};
+  attributionKeys.forEach(function(key){current[key]=query.get(key)||'';});
+  current.landing_page=current.landing_page||landingPage;
+  // Preserve the existing direct-traffic label only when no campaign tags exist.
+  if(!attributionKeys.slice(0,5).some(function(key){return current[key];}))current.utm_campaign='ישיר';
+  // Test submissions use their own URL; they never overwrite the visitor's first touch.
+  if(isTest||!storage)return current;
+  try{
+    var saved=JSON.parse(storage.getItem('teamhazan_lead_first_touch_v1')||'null');
+    if(saved&&attributionKeys.every(function(key){return typeof saved[key]==='string';})){
+      var first={};attributionKeys.forEach(function(key){first[key]=saved[key];});return first;
+    }
+    storage.setItem('teamhazan_lead_first_touch_v1',JSON.stringify(current));
+  }catch(e){} // Storage may be blocked; the current URL still reaches Make.
+  return current;
+}
+var attributionStorage=null;
+try{attributionStorage=window.localStorage;}catch(e){try{attributionStorage=window.sessionStorage;}catch(ignore){}}
+var leadAttribution=captureLeadAttribution(params,location.origin+location.pathname,attributionStorage,params.get('test')==='1');
 function err(id,msg){
   $(id+'-e').textContent=msg;$(id).setAttribute('aria-invalid',msg?'true':'false');return !msg;
 }
@@ -595,9 +616,9 @@ f.addEventListener('submit',function(e){
   var body=new URLSearchParams({
     name:name,phone05:phone,phone972:'972'+phone.slice(1),
     age:$('a').value,goal:$('g').value,interest:'ליווי אישי',contact:'וואטסאפ',
-    utm_campaign:params.get('utm_campaign')||'ישיר',
-    utm_content:params.get('utm_content')||'',test:params.get('test')==='1'?'1':'0'
+    test:params.get('test')==='1'?'1':'0'
   });
+  attributionKeys.forEach(function(key){body.set(key,leadAttribution[key]);});
   var abort=new AbortController(),timeout=setTimeout(function(){abort.abort()},30000);
   fetch(f.action,{method:'POST',mode:'cors',credentials:'omit',body:body,signal:abort.signal}).then(function(response){
     if(!response.ok)throw new Error('Lead storage not confirmed');
